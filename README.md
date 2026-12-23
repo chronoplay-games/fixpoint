@@ -1,29 +1,36 @@
 # fixpoint
 
-**A single-file, minimal-token multi-agent skill for unknown-unknowns discovery, executable project quality gates, and idempotent 0-findings convergence (`f(x) = x`).**
+**A single-file, minimal-token multi-agent skill for unknown-unknowns discovery, executable project quality gates, and evidence-backed 0-findings convergence (`f(x) = x`).**
 
-Coding agents usually fail in one of two ways: single-pass prompts miss non-obvious edge cases and require repeated manual follow-ups, while heavy multi-agent frameworks burn massive token budgets on internal chatter, boilerplate checklists, and endless stylistic churn.
+Coding agents usually fail in one of two ways: single-pass prompts miss non-obvious edge cases and require repeated manual follow-ups, while heavy multi-agent frameworks burn massive token budgets on internal chatter, rigid checklists, and stylistic churn.
 
-`fixpoint` solves both in a single portable [`SKILL.md`](./SKILL.md) (≤ 220 lines, zero helper scripts, zero dependencies). It discovers project-specific risks you haven't thought of, freezes them into your project's own native tests and linters, and verifies the result with a fresh, context-isolated blind audit.
+`fixpoint` solves both in one portable [`SKILL.md`](./SKILL.md) (≤ 220 lines, zero helper scripts, zero dependencies). It uncovers project-specific risks you have not thought of yet, encodes them into your project's own native tests and linters, and verifies the result through a fresh, context-isolated blind audit.
 
 ## Governing Triad
 
-1. **Minimum Principle:** Reach the target fixpoint with the fewest tokens, rounds, and code changes possible. Prefer deterministic local checks over extra LLM passes.
-2. **Einstein's Floor (*"as simple as possible, not simpler"*):** Never skip orthogonal risk discovery, executable verification, or context-free blind audit.
+1. **Minimum Principle:** Reach the target outcome with the fewest tokens, rounds, and code changes possible. Prefer deterministic local checks over extra LLM passes.
+2. **Einstein's Floor (*"as simple as possible, not simpler"*):** Never skip orthogonal discovery, executable verification, or context-free blind audit.
 3. **Occam's Razor:** Every rule, agent, test, or abstraction must prevent a concrete, reproducible failure mode. Unnecessary complexity is itself a defect.
+
+## Global Rules
+
+- **Gate Integrity:** Never weaken, skip, redefine, or lower thresholds of baseline or frozen-aspect gates in any stage or fix round. Only gates already failing at baseline may be treated as out of scope.
+- **Fresh Evidence:** Gate results count only if produced after the last edit on the final workspace state with stale build/test artifacts cleared or rebuilt.
+- **`UNVERIFIED_GAP` Honesty:** Checks that cannot run in the current environment must be declared explicitly with the blocking error and required manual check—never used to hide a failed check. Runs with gaps report **DONE (with gaps)**.
+- **Safe Escalation:** Stopping on a circuit breaker or trade-off reports findings, modified files, gate status, and the needed decision (emitting `BLOCKED` in non-interactive harnesses). Never auto-rollback or run destructive reverts.
 
 ## Workflow at a Glance
 
 | Stage | Purpose | Key Guardrails |
 | :--- | :--- | :--- |
-| **Stage 0 — Intake & Baseline** | Classify mode (`audit` → `change` → `optimize`), size scope (`small` / `standard` / `large`), capture workspace & gate baseline. | Dirty-worktree separation; `UNVERIFIED_GAP` honesty rule for UI/runtime limits. |
-| **Stage 1 — Explorative Discovery** | 1 parallel pass of fresh read-only lenses (Product/UX, Architecture/Occam, Adversarial 6-Month Pre-Mortem) + live search. | Synthesized into 3–8 falsifiable aspects; always includes **Detect → Extend → Create** for native quality gates. |
-| **Stage 2 — Lean Plan & Local Gate Loop** | 1+1 plan & critic check (skipped for `small`), then minimal implementation iterating locally against native tests/linters. | Zero-edit short-circuit in `optimize`; no loosening of frozen gate thresholds; 3-strike circuit breaker. |
-| **Stage 3 — Fresh Blind Audit** | Context-free read-only auditor receives only target diff, neutral intent, frozen aspects, and raw gate outputs (no chat history or excuses). | Mandatory per-criterion evidence for `PASS`; strict `Forbidden Findings` deadband; max 3 rounds with strict-decrease breaker. |
+| **Stage 0 — Intake & Baseline** | Classify mode (`audit` → `change` → `optimize`), size scope (`small` / `standard` / `large`), capture baseline snapshot & gates. | Dirty-worktree separation; non-git file-copy diff fallback; `UNVERIFIED_GAP` honesty rule. |
+| **Stage 1 — Explorative Discovery** | One parallel pass of fresh read-only lenses (Product/User, Architecture/Baseline, Adversarial 6-Month Pre-Mortem) + live search. | Synthesized into 3–8 falsifiable aspects (**frozen aspect list**); always includes **Detect → Extend → Create** for native quality gates. |
+| **Stage 2 — Lean Plan & Local Gate Loop** | 1+1 plan & critic check (skipped for `small`; self-critique fallback without subagents), then minimal implementation against native gates. | Zero-edit short-circuit in `optimize`; shared 3-strike circuit breaker per gate across Stages 2–3. |
+| **Stage 3 — Fresh Blind Audit** | Context-free read-only auditor sees only target diff, neutral intent, frozen aspects, and fresh raw gate outputs (can still read repo callers/contracts and re-run non-mutating gates). | Mandatory **PASS Evidence Table** (`Criterion \| Check \| Result`); strict `Forbidden Findings` deadband; max 3 rounds; Round 3 findings reported unfixed. |
 
 ## Field Report
 
-In a real multi-module Wear OS game change (5 UX and balance topics across 4 games), `fixpoint` ran 3 discovery lenses plus 1 plan critic, killing 3 flawed designs before any code was written—including a test that would have bypassed the changed logic and a layout rule that would have stripped most hand-made content. Implementation ran behind native unit and bot tests, where new gates caught 4 real regressions (balance, escape geometry, daily solvability, and content loss). One blind audit was rejected as a rubber stamp (0 findings in ~30 output tokens); the evidence-mandatory re-run logged 39 verified checks and 0 findings. Those two real-world observations directly shaped the final rules: mandatory per-criterion evidence for `PASS`, and escalating any loosening of frozen gate thresholds.
+In a real multi-module Wear OS game change (5 UX and balance topics across 4 games), `fixpoint` ran 3 isolated discovery lenses plus 1 plan critic, catching 3 flawed designs before any code was written—including a test that would have bypassed the changed logic and a layout rule that would have stripped most hand-made content. Implementation ran behind native unit and bot tests, where new gates caught 4 real regressions (balance, escape geometry, daily solvability, and content loss). One initial blind audit was rejected as a rubber stamp (0 findings in ~30 output tokens); the evidence-mandatory re-run logged 39 verified checks and 0 findings. Those field observations directly shaped v1.0: the mandatory **PASS Evidence Table**, global **Gate Integrity**, and **Fresh Evidence** rules.
 
 ## Installation
 
@@ -40,7 +47,7 @@ mkdir -p ~/.claude/skills/fixpoint
 curl -fsSL https://raw.githubusercontent.com/chronoplay-games/fixpoint/main/SKILL.md \
   -o ~/.claude/skills/fixpoint/SKILL.md
 
-# Project-local (works across Codex CLI / OpenAgents / workspace-scoped harnesses)
+# Project-local (Codex CLI / workspace-scoped harnesses)
 mkdir -p .agents/skills/fixpoint
 curl -fsSL https://raw.githubusercontent.com/chronoplay-games/fixpoint/main/SKILL.md \
   -o .agents/skills/fixpoint/SKILL.md
