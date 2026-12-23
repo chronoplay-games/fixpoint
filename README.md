@@ -28,9 +28,10 @@ Coding agents usually fail in one of two ways: single-pass prompts miss non-obvi
 | **Stage 2 — Lean Plan & Local Gate Loop** | 1+1 plan & critic check (skipped for `small`; self-critique fallback without subagents), then minimal implementation against native gates. | Zero-edit short-circuit in `optimize`; shared 3-strike circuit breaker per gate across Stages 2–3. |
 | **Stage 3 — Fresh Blind Audit** | Context-free read-only auditor sees only target diff, neutral intent, frozen aspects, and fresh raw gate outputs (can still read repo callers/contracts and re-run non-mutating gates). | Mandatory **PASS Evidence Table** (`Criterion \| Check \| Result`); strict `Forbidden Findings` deadband; max 3 rounds; Round 3 findings reported unfixed. |
 
-## Field Report
+## Field Reports
 
-In a real multi-module Wear OS game change (5 UX and balance topics across 4 games), `fixpoint` ran 3 isolated discovery lenses plus 1 plan critic, catching 3 flawed designs before any code was written—including a test that would have bypassed the changed logic and a layout rule that would have stripped most hand-made content. Implementation ran behind native unit and bot tests, where new gates caught 4 real regressions (balance, escape geometry, daily solvability, and content loss). One initial blind audit was rejected as a rubber stamp (0 findings in ~30 output tokens); the evidence-mandatory re-run logged 39 verified checks and 0 findings. Those field observations directly shaped v1.0: the mandatory **PASS Evidence Table**, global **Gate Integrity**, and **Fresh Evidence** rules.
+- **Multi-Module Wear OS Game (`change` / `large`, 39 changed files):** Three isolated discovery lenses plus one plan critic prevented 6 design flaws before coding; all 3 parallel implementation lanes passed on the first attempt behind 1,008 unit tests and 12 native quality gates. In Stage 3 Round 1, context-free blind auditors—reading unmodified callers and running a targeted simulation—still caught 3 high-impact bugs the passing test suite had missed (a 33.3% gesture false-trigger cone, a combat-stall edge case, and a high-contrast UI overdraw). After fixing all 6 Round 1 findings, Round 2 converged to **0 findings** across 19/19 evidence-backed criteria (including fresh test-report timestamps), reporting physical watch ergonomics as `DONE (with gaps)`.
+- **UI-Heavy Mobile App (`change` / `large`, 179 source files, 460+ assets):** Starting from two reported visual-layering bugs, Stage 1 orthogonal discovery uncovered five additional scenes sharing the same foreground-occlusion and surface-grounding failure modes plus a tint-alpha halo trap, while the 1+1 plan critic caught three layout and state bugs before any edit was written. Encoding the fixes into a shared placement contract, coordinate-inversion UI tests, and pixel-level asset gates enabled a context-free Stage 3 blind auditor to verify all 14 frozen criteria (including 12 rendered scene composites) in a single round with **0 findings**, cleanly reporting missing on-device animation and audio checks as `DONE (with gaps)`.
 
 ## Installation
 
@@ -39,17 +40,17 @@ Copy `SKILL.md` into your coding agent's skills directory under `fixpoint/SKILL.
 ```bash
 # Antigravity / Gemini CLI
 mkdir -p ~/.gemini/config/skills/fixpoint
-curl -fsSL https://raw.githubusercontent.com/chronoplay-games/fixpoint/main/SKILL.md \
+curl -fsSL [https://raw.githubusercontent.com/chronoplay-games/fixpoint/main/SKILL.md](https://raw.githubusercontent.com/chronoplay-games/fixpoint/main/SKILL.md) \
   -o ~/.gemini/config/skills/fixpoint/SKILL.md
 
 # Claude Code (personal skills)
 mkdir -p ~/.claude/skills/fixpoint
-curl -fsSL https://raw.githubusercontent.com/chronoplay-games/fixpoint/main/SKILL.md \
+curl -fsSL [https://raw.githubusercontent.com/chronoplay-games/fixpoint/main/SKILL.md](https://raw.githubusercontent.com/chronoplay-games/fixpoint/main/SKILL.md) \
   -o ~/.claude/skills/fixpoint/SKILL.md
 
 # Project-local (Codex CLI / workspace-scoped harnesses)
 mkdir -p .agents/skills/fixpoint
-curl -fsSL https://raw.githubusercontent.com/chronoplay-games/fixpoint/main/SKILL.md \
+curl -fsSL [https://raw.githubusercontent.com/chronoplay-games/fixpoint/main/SKILL.md](https://raw.githubusercontent.com/chronoplay-games/fixpoint/main/SKILL.md) \
   -o .agents/skills/fixpoint/SKILL.md
 ```
 
