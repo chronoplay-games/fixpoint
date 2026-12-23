@@ -55,9 +55,12 @@ curl -fsSL https://raw.githubusercontent.com/chronoplay-games/fixpoint/main/SKIL
 
 ## Example Prompts
 
-- **Feature or refactor (`change`):** *"Use `fixpoint` to add offline queue persistence to the sync service, discover edge cases, and add native tests until the blind audit reaches 0 findings."*
-- **Input-free hardening (`optimize`):** *"Run `fixpoint` in `optimize` mode on this repository—find unknown unknowns, harden weak spots with native gates, and leave clean areas untouched."*
-- **Read-only review (`audit`):** *"Run a read-only `fixpoint` audit on the current PR diff and report only concrete, evidence-backed risks."*
+You don't need to specify discovery lenses, tests, or blind audits—just state your goal and `fixpoint` runs the full workflow automatically:
+
+- **Feature or refactor (existing repo):** *"Use `fixpoint` to add offline queue persistence to the sync service."*
+- **Greenfield (from scratch):** *"Use `fixpoint` to build a lightweight CLI tool that converts Markdown tables to CSV."*
+- **Input-free optimization:** *"Use `fixpoint` to optimize and harden this repository."*
+- **Read-only audit:** *"Use `fixpoint` to audit the current PR diff."*
 
 ## When Not to Use `fixpoint`
 
