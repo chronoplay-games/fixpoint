@@ -1,0 +1,61 @@
+# fixpoint
+
+**A single-file, minimal-token multi-agent skill for unknown-unknowns discovery, executable project quality gates, and idempotent 0-findings convergence (`f(x) = x`).**
+
+Coding agents usually fail in one of two ways: single-pass prompts miss non-obvious edge cases and require repeated manual follow-ups, while heavy multi-agent frameworks burn massive token budgets on internal chatter, boilerplate checklists, and endless stylistic churn.
+
+`fixpoint` solves both in a single portable [`SKILL.md`](./SKILL.md) (≤ 220 lines, zero helper scripts, zero dependencies). It discovers project-specific risks you haven't thought of, freezes them into your project's own native tests and linters, and verifies the result with a fresh, context-isolated blind audit.
+
+## Governing Triad
+
+1. **Minimum Principle:** Reach the target fixpoint with the fewest tokens, rounds, and code changes possible. Prefer deterministic local checks over extra LLM passes.
+2. **Einstein's Floor (*"as simple as possible, not simpler"*):** Never skip orthogonal risk discovery, executable verification, or context-free blind audit.
+3. **Occam's Razor:** Every rule, agent, test, or abstraction must prevent a concrete, reproducible failure mode. Unnecessary complexity is itself a defect.
+
+## Workflow at a Glance
+
+| Stage | Purpose | Key Guardrails |
+| :--- | :--- | :--- |
+| **Stage 0 — Intake & Baseline** | Classify mode (`audit` → `change` → `optimize`), size scope (`small` / `standard` / `large`), capture workspace & gate baseline. | Dirty-worktree separation; `UNVERIFIED_GAP` honesty rule for UI/runtime limits. |
+| **Stage 1 — Explorative Discovery** | 1 parallel pass of fresh read-only lenses (Product/UX, Architecture/Occam, Adversarial 6-Month Pre-Mortem) + live search. | Synthesized into 3–8 falsifiable aspects; always includes **Detect → Extend → Create** for native quality gates. |
+| **Stage 2 — Lean Plan & Local Gate Loop** | 1+1 plan & critic check (skipped for `small`), then minimal implementation iterating locally against native tests/linters. | Zero-edit short-circuit in `optimize`; no loosening of frozen gate thresholds; 3-strike circuit breaker. |
+| **Stage 3 — Fresh Blind Audit** | Context-free read-only auditor receives only target diff, neutral intent, frozen aspects, and raw gate outputs (no chat history or excuses). | Mandatory per-criterion evidence for `PASS`; strict `Forbidden Findings` deadband; max 3 rounds with strict-decrease breaker. |
+
+## Field Report
+
+In a real multi-module Wear OS game change (5 UX and balance topics across 4 games), `fixpoint` ran 3 discovery lenses plus 1 plan critic, killing 3 flawed designs before any code was written—including a test that would have bypassed the changed logic and a layout rule that would have stripped most hand-made content. Implementation ran behind native unit and bot tests, where new gates caught 4 real regressions (balance, escape geometry, daily solvability, and content loss). One blind audit was rejected as a rubber stamp (0 findings in ~30 output tokens); the evidence-mandatory re-run logged 39 verified checks and 0 findings. Those two real-world observations directly shaped the final rules: mandatory per-criterion evidence for `PASS`, and escalating any loosening of frozen gate thresholds.
+
+## Installation
+
+Copy `SKILL.md` into your coding agent's skills directory under `fixpoint/SKILL.md`:
+
+```bash
+# Antigravity / Gemini CLI
+mkdir -p ~/.gemini/config/skills/fixpoint
+curl -fsSL https://raw.githubusercontent.com/chronoplay-games/fixpoint/main/SKILL.md \
+  -o ~/.gemini/config/skills/fixpoint/SKILL.md
+
+# Claude Code (personal skills)
+mkdir -p ~/.claude/skills/fixpoint
+curl -fsSL https://raw.githubusercontent.com/chronoplay-games/fixpoint/main/SKILL.md \
+  -o ~/.claude/skills/fixpoint/SKILL.md
+
+# Project-local (works across Codex CLI / OpenAgents / workspace-scoped harnesses)
+mkdir -p .agents/skills/fixpoint
+curl -fsSL https://raw.githubusercontent.com/chronoplay-games/fixpoint/main/SKILL.md \
+  -o .agents/skills/fixpoint/SKILL.md
+```
+
+## Example Prompts
+
+- **Feature or refactor (`change`):** *"Use `fixpoint` to add offline queue persistence to the sync service, discover edge cases, and add native tests until the blind audit reaches 0 findings."*
+- **Input-free hardening (`optimize`):** *"Run `fixpoint` in `optimize` mode on this repository—find unknown unknowns, harden weak spots with native gates, and leave clean areas untouched."*
+- **Read-only review (`audit`):** *"Run a read-only `fixpoint` audit on the current PR diff and report only concrete, evidence-backed risks."*
+
+## When Not to Use `fixpoint`
+
+Skip `fixpoint` for trivial one-line edits, pure Q&A, or throwaway prototypes where multi-lens discovery and blind verification are unnecessary overhead.
+
+## License
+
+MIT — see [LICENSE](./LICENSE).
